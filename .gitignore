@@ -1,0 +1,51 @@
+# ==========================================
+# .NET / Backend
+# ==========================================
+
+# Pastas de build
+WeatherApi/bin/
+WeatherApi/obj/
+
+# Configurações locais (contém senhas e chaves de API!)
+WeatherApi/appsettings.Development.json
+
+# Ferramentas do Visual Studio
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+
+# ==========================================
+# Angular / Frontend
+# ==========================================
+
+# Dependências
+weather-app/node_modules/
+
+# Cache do Angular
+weather-app/.angular/
+
+# Build de produção
+weather-app/dist/
+
+# ==========================================
+# Variáveis de ambiente
+# ==========================================
+
+# Nunca suba arquivos com chaves e senhas reais
+**/environment.production.ts
+**/.env
+**/.env.local
+
+# ==========================================
+# Sistema Operacional
+# ==========================================
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Windows
+Thumbs.db
+Desktop.ini

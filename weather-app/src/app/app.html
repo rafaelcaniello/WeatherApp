@@ -1,0 +1,8 @@
+<div class="flex min-h-screen bg-blue-700">
+  <app-navbar />
+  <main
+    class="flex-1 transition-all duration-300 pt-16 md:pt-0"
+    [class]="getMainClass()">
+    <router-outlet />
+  </main>
+</div>

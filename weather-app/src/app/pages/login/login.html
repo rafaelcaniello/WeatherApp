@@ -1,0 +1,50 @@
+<div class="min-h-screen flex items-center justify-center px-4">
+  <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8 w-full max-w-md shadow-xl">
+    <h2 class="text-white text-3xl font-bold text-center mb-2">
+      {{ isRegister.value ? 'Criar conta' : 'Entrar' }}
+    </h2>
+    <p class="text-blue-200 text-center mb-8 text-sm">
+      {{ isRegister.value ? 'Cadastre-se para salvar favoritos' : 'Acesse sua conta' }}
+    </p>
+
+    @if (error.value) {
+      <div class="bg-red-500 bg-opacity-20 border border-red-400 text-red-200 rounded-lg px-4 py-3 mb-6 text-sm">
+        {{ error.value }}
+      </div>
+    }
+
+    <div class="space-y-4">
+      <div class="relative w-full">
+        <i class="fa-solid fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-200"></i>
+        <input
+          [(ngModel)]="username"
+          type="text"
+          placeholder="Usuário"
+          class="w-full bg-white bg-opacity-10 border border-blue-300 border-opacity-30 rounded-xl pl-10 pr-4 py-3 text-white placeholder-blue-200 focus:outline-none focus:border-blue-300 transition"
+        />
+      </div>
+      <div class="relative w-full">
+        <i class="fa-solid fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-200"></i>
+        <input
+          [(ngModel)]="password"
+          type="password"
+          placeholder="Senha"
+          class="w-full bg-white bg-opacity-10 border border-blue-300 border-opacity-30 rounded-xl pl-10 pr-4 py-3 text-white placeholder-blue-200 focus:outline-none focus:border-blue-300 transition"
+        />
+      </div>
+      <button
+        (click)="submit()"
+        [disabled]="loading.value"
+        class="w-full bg-blue-500 hover:bg-blue-400 disabled:opacity-50 text-white font-semibold rounded-xl py-3 transition">
+        {{ loading.value ? 'Aguarde...' : (isRegister.value ? 'Cadastrar' : 'Entrar') }}
+      </button>
+    </div>
+
+    <p class="text-center text-blue-200 text-sm mt-6">
+      {{ isRegister.value ? 'Já tem conta?' : 'Não tem conta?' }}
+      <button (click)="toggleMode()" class="text-white underline ml-1">
+        {{ isRegister.value ? 'Entrar' : 'Cadastrar' }}
+      </button>
+    </p>
+  </div>
+</div>

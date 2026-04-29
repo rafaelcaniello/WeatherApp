@@ -1,0 +1,44 @@
+<div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6 text-white shadow-xl">
+  <div class="flex justify-between items-start mb-4">
+    <div>
+      <h2 class="text-3xl font-bold">{{ weather().city }}</h2>
+      <p class="text-blue-200 capitalize">{{ weather().description }}</p>
+    </div>
+    <span class="text-6xl">
+      <i class="fa-solid {{ getIcon(weather().description) }}"></i>
+    </span>
+  </div>
+
+  <div class="text-7xl font-thin mb-6">
+    {{ weather().temperature | number:'1.0-0' }}°C
+  </div>
+
+  <div class="grid grid-cols-3 gap-4 border-t border-white border-opacity-20 pt-4">
+    <div class="text-center">
+      <p class="text-blue-200 text-xs uppercase">Sensação</p>
+      <p class="text-lg font-semibold">{{ weather().feelsLike | number:'1.0-0' }}°C</p>
+    </div>
+    <div class="text-center">
+      <p class="text-blue-200 text-xs uppercase">Umidade</p>
+      <p class="text-lg font-semibold">{{ weather().humidity }}%</p>
+    </div>
+    <div class="text-center">
+      <p class="text-blue-200 text-xs uppercase">Vento</p>
+      <p class="text-lg font-semibold">{{ weather().windSpeed }} m/s</p>
+    </div>
+  </div>
+
+  @if (authService.isLoggedIn$ | async) {
+    <button
+      (click)="!isFavorite() && onFavorite.emit(weather().city)"
+      [disabled]="isFavorite()"
+      class="mt-4 w-full rounded-xl py-2 text-sm transition"
+      [class]="isFavorite()
+        ? 'bg-yellow-500 bg-opacity-20 cursor-not-allowed'
+        : 'bg-white bg-opacity-10 hover:bg-opacity-20 cursor-pointer'">
+      <i class="fa-solid fa-star"
+        [class]="isFavorite() ? 'text-yellow-400' : 'text-white'"></i>
+      {{ isFavorite() ? 'Já nos favoritos' : 'Adicionar aos favoritos' }}
+    </button>
+  }
+</div>

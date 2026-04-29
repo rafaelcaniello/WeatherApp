@@ -1,0 +1,75 @@
+ <div class="max-w-3xl mx-auto px-4 py-10">
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-bold text-white mb-2">Previsão do Tempo</h1>
+    <p class="text-blue-200 mb-6">Busque o clima de qualquer cidade</p>
+
+    <div class="flex gap-2 max-w-md mx-auto">
+      <input
+        [(ngModel)]="cityInput"
+        (keyup.enter)="search()"
+        type="text"
+        placeholder="Ex: São Paulo"
+        class="flex-1 bg-white bg-opacity-10 border border-blue-300 border-opacity-30 rounded-xl px-4 py-3 text-white placeholder-blue-300 focus:outline-none focus:border-blue-300 transition"
+      />
+      <button
+        (click)="search()"
+        [disabled]="loading.value"
+        class="text-white text-sm transition bg-blue-500 bg-opacity-40 scale-105 shadow-xl cursor-pointer rounded-2xl p-4 flex items-center justify-between hover:text-blue-200 hover:bg-white hover:bg-opacity-20 hover:border-transparent">
+        @if (loading.value) {
+          <i class="fa-solid fa-spinner animate-spin"></i>
+        } @else {
+          <i class="fa-solid fa-magnifying-glass"></i>
+        }
+      </button>
+    </div>
+
+    @if (error.value) {
+      <p class="text-red-300 mt-3 text-sm">{{ error.value }}</p>
+    }
+  </div>
+
+  @if (weather.value) {
+    <div class="flex flex-col gap-6 mt-6">
+      <app-weather-card
+        [weather]="weather.value!"
+        [favorites]="(favoritesService.favorites$ | async) ?? []"
+        (onFavorite)="addFavorite($event)"
+      />
+      @if (forecast.value) {
+        <app-forecast-card [days]="forecast.value!.days" />
+      }
+    </div>
+  }
+
+  @if ((favoritesService.favorites$ | async)?.length ?? 0 > 0) {
+    <div class="mt-10">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-white font-semibold">Cidades Favoritas</h3>
+        <a routerLink="/favoritos" class="text-white text-xs transition bg-blue-500 bg-opacity-40 scale-105 shadow-xl cursor-pointer rounded-2xl p-4 flex items-center justify-between hover:text-blue-200 hover:bg-white hover:bg-opacity-20 hover:border-transparent">
+          Ver todas
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        @for (city of (favoritesService.favorites$ | async) ?? []; track city.id) {
+          <button
+            (click)="searchCity(city.name)"
+            class="bg-blue-500 bg-opacity-40 shadow-xl cursor-pointer text-white text-sm rounded-full px-4 py-2 transition hover:bg-opacity-20 hover:text-blue-200 hover:bg-white hover:bg-opacity-20 hover:border-transparent">
+            <i class="fa-solid fa-star"></i>
+            {{ city.name }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  @if (!(authService.isLoggedIn$ | async)) {
+    <div class="mt-10 text-center bg-white bg-opacity-5 rounded-2xl p-6">
+      <p class="text-blue-200 mb-3">Faça login para salvar cidades favoritas</p>
+      <a routerLink="/login"
+        class="inline-block bg-blue-500 hover:bg-blue-400 text-white font-semibold rounded-xl px-6 py-2 transition">
+        Entrar
+      </a>
+    </div>
+  }
+</div>
